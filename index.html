@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한길교회 - 성경적 교회를 꿈꾸며</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+            font-weight: 600;
+        }
+
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #1e3a5f;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .bible-verse {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .verse-reference {
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Church Planting Message */
+        .planting-message {
+            background-color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .planting-message h2 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .planting-message p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Family Section */
+        .family-section {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .family-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .family-photo {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .family-photo img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .family-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .family-text h2 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 2rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .family-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            color: #2c5f2d;
+            font-weight: 600;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+
+        .vision-section h2 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .vision-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .vision-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .vision-card h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .vision-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3a5f;
+            color: #ffffff;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 2rem;
+        }
+
+        .footer-content h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Prayer Section */
+        .prayer-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .prayer-section h2 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 2.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .prayer-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .prayer-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .prayer-item {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .prayer-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .prayer-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2c5f2d 100%);
+            border-radius: 50%;
+            color: white;
+        }
+
+        .prayer-text {
+            text-align: left;
+            flex: 1;
+        }
+
+        .prayer-text h3 {
+            font-family: 'Nanum Myeongjo', serif;
+            font-size: 1.3rem;
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .prayer-text p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #ffffff;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .bible-verse {
+                font-size: 1.5rem;
+            }
+
+            .planting-message h2 {
+                font-size: 2rem;
+            }
+
+            .family-content {
+                flex-direction: column;
+            }
+
+            .vision-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .prayer-items {
+                grid-template-columns: 1fr;
+            }
+
+            .prayer-item {
+                padding: 1.5rem;
+            }
+
+            .prayer-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .bible-verse {
+                font-size: 1.3rem;
+            }
+
+            .planting-message h2 {
+                font-size: 1.8rem;
+            }
+
+            .planting-message p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">한길교회</a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#about">교회소개</a></li>
+                    <li><a href="#vision">말씀과 비전</a></li>
+                    <li><a href="#location">찾아오시는 길</a></li>
+                </ul>
+                <div class="mobile-menu-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="bible-verse">
+                "그리스도의 말씀이 너희 속에 풍성히 거하여<br>
+                모든 지혜로 피차 가르치며 권면하고"
+            </div>
+            <div class="verse-reference">골로새서 3:16</div>
+        </div>
+    </section>
+
+    <!-- Church Planting Message -->
+    <section class="planting-message">
+        <div class="container">
+            <h2>한길교회 개척</h2>
+            <p>김진천 목사 가정이 성경적 교회를 꿈꾸며 한길교회를 개척합니다</p>
+        </div>
+    </section>
+
+    <!-- Family Section -->
+    <section class="family-section" id="about">
+        <div class="container">
+            <div class="family-content">
+                <div class="family-photo">
+                    <img src="family-photo.jpg" alt="김진천 목사 가족">
+                </div>
+                <div class="family-text">
+                    <h2>따뜻한 동행</h2>
+                    <p>김진천 목사 가정과 함께하는 한길교회는<br>
+                    <span class="highlight">말씀으로 양육되고</span> 서로를 섬기는<br>
+                    <span class="highlight">따뜻한 공동체</span>를 꿈꿉니다.</p>
+                    <p>우리는 성경이 가르치는 대로<br>
+                    서로를 사랑하고 용서하며,<br>
+                    한길을 함께 걸어가는 교회입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section" id="vision">
+        <div class="container">
+            <h2>교회 비전</h2>
+            <div class="vision-cards">
+                <div class="vision-card">
+                    <h3>성경적 교회</h3>
+                    <p>성경이 가르치는 대로 순종하며, 초대교회의 순수한 믿음을 회복하는 교회입니다.</p>
+                </div>
+                <div class="vision-card">
+                    <h3>말씀 중심의 공동체</h3>
+                    <p>그리스도의 말씀이 풍성히 거하며, 말씀으로 서로를 세워가는 공동체입니다.</p>
+                </div>
+                <div class="vision-card">
+                    <h3>따뜻한 가족 공동체</h3>
+                    <p>서로를 사랑하고 나누며, 영적인 가족으로 함께 성장하는 따뜻한 교회입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prayer Section -->
+    <section class="prayer-section">
+        <div class="container">
+            <h2>기도 제목 (Pray for)</h2>
+            <p class="prayer-subtitle">한길교회를 위해 기도해주세요</p>
+            <div class="prayer-items">
+                <div class="prayer-item">
+                    <div class="prayer-icon">📖</div>
+                    <div class="prayer-text">
+                        <h3>말씀으로 충만한 교회</h3>
+                        <p>말씀으로 충만한 성경적 교회로 세워지도록</p>
+                    </div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-icon">🤝</div>
+                    <div class="prayer-text">
+                        <h3>한 가족 공동체</h3>
+                        <p>한 믿음 안에서 한 가족으로 지어져가는 지체들을 만날 수 있도록</p>
+                    </div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-icon">✨</div>
+                    <div class="prayer-text">
+                        <h3>주님의 영광</h3>
+                        <p>주님의 영광을 드러내는 거룩한 교회로 세워지도록</p>
+                    </div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-icon">🙏</div>
+                    <div class="prayer-text">
+                        <h3>은혜의 손길</h3>
+                        <p>때를 따라 도우시는 은혜의 손길을 누리도록</p>
+                    </div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-icon">👶</div>
+                    <div class="prayer-text">
+                        <h3>자녀들의 믿음</h3>
+                        <p>자녀들(시은, 유은)이 믿음 안에서 아름답게 자라가도록</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="location">
+        <div class="container">
+            <div class="footer-content">
+                <h3>찾아오시는 길</h3>
+                <div class="contact-info">
+                    <p>주소: [교회 주소 입력]</p>
+                    <p>연락처: [전화번호 입력]</p>
+                    <p>이메일: [이메일 주소 입력]</p>
+                </div>
+            </div>
+            <div class="copyright">
+                ⓒ 2026 한길교회 All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = '#ffffff';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
